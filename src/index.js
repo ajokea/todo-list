@@ -63,12 +63,12 @@ const listPopup = (oldList) => {
     nameLabel.textContent = "List Name";
     let nameInput = document.createElement('input');
     nameInput.name = 'name';
-    nameInput.value = !oldList || oldList instanceof PointerEvent ? "" : oldList.getName();
+    nameInput.value = !oldList ? "" : oldList.getName();
     nameDiv.append(nameLabel, nameInput);
     
     let buttonDiv = document.createElement('div');
     // adding a new list
-    if (!oldList || oldList instanceof PointerEvent) {
+    if (!oldList) {
         let addListButton = document.createElement('button');
         addListButton.textContent = "Add List";
         addListButton.type = "submit";
@@ -124,7 +124,7 @@ const listPopup = (oldList) => {
 
     body.append(backdrop, popup);
 }
-newListButton.addEventListener('click', listPopup);
+newListButton.addEventListener('click', () => listPopup());
 
 const todoPopup = (oldTodo) => {
     // create modal for creating a new/updating todo
@@ -144,7 +144,7 @@ const todoPopup = (oldTodo) => {
     titleLabel.textContent = "Title";
     let titleInput = document.createElement('input');
     titleInput.name = "title";
-    titleInput.value = !oldTodo || oldTodo instanceof PointerEvent ? "" : oldTodo.getTitle();
+    titleInput.value = !oldTodo ? "" : oldTodo.getTitle();
     titleDiv.append(titleLabel, titleInput);
 
     let descriptionDiv = document.createElement('div');
@@ -154,7 +154,7 @@ const todoPopup = (oldTodo) => {
     let descriptionInput = document.createElement('textarea');
     descriptionInput.name = "description";
     descriptionInput.rows = 8;
-    descriptionInput.textContent = !oldTodo || oldTodo instanceof PointerEvent ? "" : oldTodo.getDescription();
+    descriptionInput.textContent = !oldTodo ? "" : oldTodo.getDescription();
     descriptionDiv.append(descriptionLabel, descriptionInput);
 
     let dueDateDiv = document.createElement('div');
@@ -164,7 +164,7 @@ const todoPopup = (oldTodo) => {
     let dueDateInput = document.createElement('input');
     dueDateInput.type = "datetime-local";
     dueDateInput.name = "due-date";
-    dueDateInput.value = !oldTodo || oldTodo instanceof PointerEvent ? "" : oldTodo.getDueDate();
+    dueDateInput.value = !oldTodo ? "" : oldTodo.getDueDate();
     dueDateDiv.append(dueDateLabel, dueDateInput);
 
     let priorityDiv = document.createElement('div');
@@ -176,15 +176,15 @@ const todoPopup = (oldTodo) => {
     let lowPriorityOption = document.createElement('option');
     lowPriorityOption.text = "!";
     lowPriorityOption.value = "!";
-    lowPriorityOption.selected = !oldTodo || oldTodo instanceof PointerEvent || oldTodo.getPriority() !== lowPriorityOption.value ? false : true;
+    lowPriorityOption.selected = !oldTodo || oldTodo.getPriority() !== lowPriorityOption.value ? false : true;
     let medPriorityOption = document.createElement('option');
     medPriorityOption.text = "!!";
     medPriorityOption.value = "!!";
-    medPriorityOption.selected = !oldTodo || oldTodo instanceof PointerEvent || oldTodo.getPriority() !== medPriorityOption.value ? false : true;
+    medPriorityOption.selected = !oldTodo || oldTodo.getPriority() !== medPriorityOption.value ? false : true;
     let highPriorityOption = document.createElement('option');
     highPriorityOption.text = "!!!";
     highPriorityOption.value = "!!!";
-    highPriorityOption.selected = !oldTodo || oldTodo instanceof PointerEvent || oldTodo.getPriority() !== highPriorityOption.value ? false : true;
+    highPriorityOption.selected = !oldTodo || oldTodo.getPriority() !== highPriorityOption.value ? false : true;
     prioritySelect.append(lowPriorityOption, medPriorityOption, highPriorityOption);
     priorityDiv.append(priorityLabel, prioritySelect);
 
@@ -204,7 +204,7 @@ const todoPopup = (oldTodo) => {
     listDiv.append(listLabel, listSelect);
 
     let buttonDiv = document.createElement('div');
-    if (!oldTodo || oldTodo instanceof PointerEvent) {
+    if (!oldTodo) {
         let addTodoButton = document.createElement('button');
         addTodoButton.textContent = "Add To-Do";
         addTodoButton.type = "submit";
@@ -286,7 +286,7 @@ const todoPopup = (oldTodo) => {
 
     body.append(backdrop, popup);
 }
-newToDoButton.addEventListener('click', todoPopup);
+newToDoButton.addEventListener('click', () => todoPopup());
 
 const displayLists = () => {
     ulLists.innerHTML = "";
