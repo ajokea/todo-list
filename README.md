@@ -1,9 +1,87 @@
-In this project, I used my knowledge of factory functions, objects, JSON, ES6 modules, npm, and Webpack to create a small Todo List app.
+# Todo List
 
-Todos are categorized into different lists. Users can create new lists, as well as edit the name of a list and delete it altogether. List names cannot be blank or duplicated. Clicking on the name of a list will display all of its todos. Note: deleting a list will delete all the todos categorized in the list because each todo is associated with a list. Similarly, a user can only create a todo if there is a list to categorize it in, so the "new to-do" button will be disabled unless there is a list available. All todos will be categorized into the General list by default upon opening the app.
+A browser-based task management application built with JavaScript. Users can organize tasks into separate lists, manage individual todos, and retain their data between visits using browser storage.
 
-Users can create new todos, as well as edit and delete them. Todos can be checked off to be marked complete. Todos must have a title and a list to be valid. Optionally, the user can add a description, due date, and priority to the todo. Todos will be marked low priority (!) by default. 
+**[Live Demo](https://ajokea.github.io/todo-list/)**
 
-I utilized the date-fns library to format the date/time and sort the todos in order of due date via the formatRelative and compareAsc functions, respectively.
+## Features
 
-I utilized the localStorage property in the Web Storage API so that data can stay persistent when a user refreshes the page.
+- **Multiple lists:** Create, rename, and delete lists.
+- **Todo management:** Create, edit, and delete individual todos.
+- **Task details:** Add a title, description, due date, and priority level.
+- **Completion tracking:** Mark todos as complete or incomplete.
+- **Due-date organization:** Organize todos by due date.
+- **Persistent storage:** Save lists and todos in `localStorage` so data remains available after refreshing the page.
+- **Default list:** Start with a General list when the application is first opened.
+
+## Technologies
+
+- JavaScript
+- HTML
+- CSS
+- Webpack
+- date-fns
+- Browser Web Storage API (`localStorage`)
+
+## Implementation
+
+The application uses factory functions to create todo items and lists. Application logic is separated into modules, while the main entry point handles rendering, user interactions, and persistence.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ajokea/todo-list.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd todo-list
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```text
+src/
+├── index.js       # Application logic and DOM interactions
+├── todoitem.js    # Todo item factory function
+├── todolist.js    # Todo list factory function
+├── style.css      # Application styling
+└── template.html  # HTML template
+```
+
+## What I Practiced
+
+- Organizing application logic with JavaScript modules and factory functions
+- Managing application state and related objects
+- Dynamically creating and updating DOM elements
+- Handling user interactions and form submissions
+- Serializing and restoring application data with JSON and `localStorage`
+- Using Webpack to bundle application assets
